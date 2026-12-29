@@ -70,25 +70,23 @@
     </div>
 
     {{if .User}}
-    <div class="side-user">
-        <button type="button" class="side-user-btn" id="user-menu-btn" aria-haspopup="true" aria-expanded="false">
+    <div class="account-corner{{if .User.CalmMode}} calm-mode{{end}}">
+        <button type="button" class="account-avatar-btn" id="user-menu-btn" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu">
             {{if .User.AvatarKind}}
             <img class="av av-sm fr-{{.User.Frame}}" src="{{avatarURL .User}}" alt="">
             {{else}}
             <span class="av av-sm av-empty fr-{{.User.Frame}}">{{initial (shownName .User)}}</span>
             {{end}}
-            <span class="side-user-name">{{shownName .User}}</span>
-            <svg class="side-user-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
-        <div class="user-menu" id="user-menu" hidden>
-            <a href="/profile">View profile</a>
-            <a href="/profile/edit">Edit profile</a>
-            <a href="/avatar-studio">Change avatar</a>
-            <a href="/avatar-studio#upload">Upload picture</a>
-            <a href="/settings">Account settings</a>
-            <button type="button" class="user-menu-out" id="user-menu-out">Log out</button>
+        <div class="user-menu" id="user-menu" role="menu" aria-label="Account menu" hidden>
+            <a role="menuitem" href="/profile">View profile</a>
+            <a role="menuitem" href="/avatar-studio">Change profile</a>
+            <a role="menuitem" href="/settings">Settings</a>
+            <button role="menuitem" type="button" class="user-menu-out" id="user-menu-out">Log out</button>
         </div>
     </div>
+    {{else}}
+    <a class="guest-corner" href="/login">Log In / Sign Up</a>
     {{end}}
 
     <nav class="sidebar-nav">
@@ -140,7 +138,12 @@
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     setShown(narrow.matches ? false : saved !== 'closed', false);
 
-    open.addEventListener('click', function () { setShown(true, true); });
+    open.addEventListener('click', function () {
+        var accountMenu = document.getElementById('user-menu');
+        var accountButton = document.getElementById('user-menu-btn');
+        if (accountMenu && accountButton) { accountMenu.hidden = true; accountButton.setAttribute('aria-expanded', 'false'); }
+        setShown(true, true);
+    });
 
     // On a phone, choosing anything in the menu closes it straight away, so the
     // page is never left with the drawer sitting over the content.
@@ -197,6 +200,7 @@
     var umOut = document.getElementById('user-menu-out');
     if (umBtn && um) {
         function closeMenu() { um.hidden = true; umBtn.setAttribute('aria-expanded', 'false'); }
+        function menuItems() { return Array.prototype.slice.call(um.querySelectorAll('[role="menuitem"]')); }
         umBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             var open = um.hidden;
@@ -204,9 +208,21 @@
             umBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
         document.addEventListener('click', function (e) {
-            if (!um.hidden && !um.contains(e.target) && e.target !== umBtn) closeMenu();
+            if (!um.hidden && !um.contains(e.target) && !umBtn.contains(e.target)) closeMenu();
         });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+        document.addEventListener('keydown', function (e) {
+            if (um.hidden) return;
+            if (e.key === 'Escape') { closeMenu(); umBtn.focus(); return; }
+            var items = menuItems(), index = items.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (index < 0) index = e.key === 'ArrowDown' ? -1 : 0;
+                items[(index + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+            } else if (e.key === 'Home' || e.key === 'End') {
+                e.preventDefault(); items[e.key === 'Home' ? 0 : items.length - 1].focus();
+            }
+        });
+        menuItems().forEach(function (item) { item.addEventListener('click', closeMenu); });
         if (umOut) umOut.addEventListener('click', function () {
             var out = document.getElementById('logout-open');
             if (out) { out.click(); } else { window.location.href = '/goodbye'; }

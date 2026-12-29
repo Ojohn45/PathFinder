@@ -46,6 +46,9 @@ type PageData struct {
 	Frames       []StyleOption
 	Banners      []StyleOption
 	Achievements []Achievement
+	Activity     []ActivityCell
+	BioFirst     string
+	EarnedCount  int
 	Saved        string
 	Bio          string
 	DisplayName  string

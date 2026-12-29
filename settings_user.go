@@ -5,9 +5,32 @@ import (
 	"log"
 	"net/http"
 	"strings"
+	"time"
 
 	"golang.org/x/crypto/bcrypt"
 )
+
+type ActivityCell struct {
+	Date  string
+	Count int
+}
+
+func settingsActivity(userID int) []ActivityCell {
+	counts := make(map[string]int)
+	for _, entry := range allHistory(userID) {
+		if entry.Kind != "" || entry.LanguageSlug == "" || entry.ResourceID == "" {
+			continue
+		}
+		counts[entry.ClickedAt.Local().Format("2006-01-02")]++
+	}
+	cells := make([]ActivityCell, 84)
+	today := time.Now().Local()
+	for i := range cells {
+		day := today.AddDate(0, 0, i-83)
+		cells[i] = ActivityCell{Date: day.Format("2 Jan 2006"), Count: counts[day.Format("2006-01-02")]}
+	}
+	return cells
+}
 
 // ---------- Account settings ----------
 //
@@ -22,7 +45,7 @@ func settingsPageHandler(w http.ResponseWriter, r *http.Request) {
 		guestRedirect(w, r)
 		return
 	}
-	data := PageData{User: u, Theme: "base", Nav: "settings"}
+	data := settingsPageData(u)
 	data.FullName = u.FullName
 	data.Username = u.Username
 	data.Email = u.Email
@@ -35,6 +58,18 @@ func settingsPageHandler(w http.ResponseWriter, r *http.Request) {
 		data.Info = "Your password has been changed."
 	}
 	render(w, "settings.html", data)
+}
+
+func settingsPageData(u *User) PageData {
+	data := PageData{User: u, Theme: "base", Nav: "settings", Achievements: achievementsFor(*u), Activity: settingsActivity(u.ID)}
+	data.FullName, data.Username, data.Email = u.FullName, u.Username, u.Email
+	data.BioFirst = strings.SplitN(strings.TrimSpace(u.Bio), "\n", 2)[0]
+	for _, achievement := range data.Achievements {
+		if achievement.Earned {
+			data.EarnedCount++
+		}
+	}
+	return data
 }
 
 // updateProfile saves the name and username, refusing a username somebody else has.
@@ -80,7 +115,8 @@ func settingsNameHandler(w http.ResponseWriter, r *http.Request) {
 
 	if err := updateProfile(u.ID, fullName, username); err != nil {
 		fresh := currentUser(r)
-		data := PageData{User: fresh, Theme: "base", Error: err.Error(), Nav: "settings"}
+		data := settingsPageData(fresh)
+		data.Error = err.Error()
 		if fresh != nil {
 			data.FullName, data.Username, data.Email = fullName, username, fresh.Email
 		}
@@ -108,7 +144,8 @@ func settingsPasswordHandler(w http.ResponseWriter, r *http.Request) {
 	confirm := r.FormValue("confirm_password")
 
 	fail := func(msg string) {
-		data := PageData{User: u, Theme: "base", Error: msg, FullName: u.FullName, Username: u.Username, Email: u.Email, Nav: "settings"}
+		data := settingsPageData(u)
+		data.Error = msg
 		w.WriteHeader(http.StatusBadRequest)
 		render(w, "settings.html", data)
 	}

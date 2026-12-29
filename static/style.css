@@ -3469,6 +3469,98 @@ html { overflow-x: hidden; }
 .user-menu a:hover, .user-menu-out:hover { background: var(--panel-2); color: var(--accent-3); text-decoration: none; }
 .user-menu-out { color: var(--muted); }
 
+/* Fixed account control shared by every page with the sidebar. */
+body.has-sidebar { padding-top: 66px; }
+.account-corner { position: fixed; top: 10px; right: 16px; z-index: 90; }
+.account-avatar-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; padding: 4px; border-radius: 50%;
+    border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); cursor: pointer;
+}
+.account-avatar-btn:hover, .account-avatar-btn:focus-visible { border-color: var(--accent); outline: none; }
+.account-avatar-btn .av-sm { width: 40px; height: 40px; }
+.account-corner .user-menu {
+    position: absolute; top: calc(100% + 8px); right: 0; left: auto;
+    width: max-content; min-width: 196px; max-width: calc(100vw - 24px);
+    opacity: 1; transform: translateY(0); transition: opacity .16s ease, transform .16s ease;
+}
+.account-corner .user-menu[hidden] { display: none; }
+.account-corner .user-menu a, .account-corner .user-menu-out { min-height: 44px; width: 100%; }
+.guest-corner {
+    position: fixed; z-index: 90; top: 10px; right: 16px; min-height: 44px;
+    display: inline-flex; align-items: center; padding: 0 14px;
+    border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel);
+    color: var(--ink); text-decoration: none;
+}
+.guest-corner:hover { border-color: var(--accent); text-decoration: none; }
+.account-corner.calm-mode .user-menu:not([hidden]) { transition: none; animation: none; }
+.account-corner .user-menu:not([hidden]) { animation: um-in .16s ease-out; }
+.calm-mode .fr-pulse { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+    .account-corner .user-menu:not([hidden]) { transition: none; animation: none; }
+}
+@media (max-width: 900px) {
+    .account-corner, .guest-corner { top: 10px; right: 12px; }
+    .account-avatar-btn { width: 48px; height: 48px; }
+    body.has-sidebar { padding-top: 72px; }
+}
+
+/* Settings profile preview and hash-addressable sections. */
+.settings-profile, .settings-section { width: 100%; max-width: 960px; margin: 0 auto 24px; }
+.settings-profile { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.settings-banner { height: 150px; background-color: var(--panel-2); }
+.settings-profile-body { display: flex; align-items: center; gap: 18px; padding: 0 22px 20px; }
+.settings-profile-avatar { flex: 0 0 auto; margin-top: -48px; }
+.settings-profile-avatar .av-lg { width: 96px; height: 96px; font-size: 2rem; border: 4px solid var(--panel); }
+.settings-profile-copy { min-width: 0; flex: 1 1 auto; padding-top: 12px; }
+.settings-profile-copy h2 { margin: 0; color: var(--ink); font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.15; }
+.settings-handle { margin: 4px 0 9px; color: var(--muted); }
+.settings-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--muted); font-size: .86rem; }
+.settings-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel-2); }
+.settings-bio { min-width: 0; }
+.settings-profile-actions { display: flex; flex: 0 0 auto; gap: 8px; align-self: flex-start; margin-left: auto; padding-top: 15px; }
+.settings-profile-actions .pill-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.settings-tabs { display: flex; gap: 8px; max-width: 960px; margin: 0 auto 22px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.settings-tabs a { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; min-height: 48px; padding: 0 12px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.settings-tabs a:hover, .settings-tabs a.is-active { color: var(--ink); border-bottom-color: var(--accent); }
+.settings-count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; min-height: 22px; padding: 0 6px; border-radius: 999px; background: var(--panel-2); color: var(--accent-2); font-size: .78rem; }
+.settings-section { scroll-margin-top: 82px; }
+.settings-section > h2, .settings-subsection > h3 { margin: 0 0 4px; color: var(--ink); }
+.settings-section-intro { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+.settings-subsection { margin-top: 20px; }
+.settings-subsection > h3 { font-size: 1.08rem; }
+.settings-wrap { margin-bottom: 0; }
+.settings-card { border-radius: 16px; }
+.settings-card h3 { margin: 0; font-size: 1.05rem; color: var(--accent-2); }
+.settings-achievements { margin-top: 0; }
+.settings-achievements .ach-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.settings-achievements .ach { position: relative; min-height: 148px; border-radius: 14px; }
+.badge-lock { position: absolute; top: 10px; right: 10px; font-size: .78rem; }
+.activity-card { overflow: hidden; }
+.activity-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+.activity-cell { display: block; width: 100%; aspect-ratio: 1; min-width: 0; border-radius: 3px; border: 1px solid var(--line-2); background: var(--panel-2); }
+.activity-level-1 { background: rgba(var(--glow), .30); }
+.activity-level-2 { background: rgba(var(--glow), .58); }
+.activity-level-3 { background: var(--accent); }
+.activity-legend { display: flex; justify-content: flex-end; align-items: center; gap: 5px; margin-top: 12px; color: var(--muted); font-size: .78rem; }
+.activity-legend .activity-cell { width: 12px; height: 12px; }
+@media (max-width: 650px) {
+    .settings-profile-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; padding: 0 16px 16px; }
+    .settings-profile-avatar { margin-top: -40px; }
+    .settings-profile-avatar .av-lg { width: 80px; height: 80px; font-size: 1.65rem; }
+    .settings-profile-copy { padding-top: 9px; }
+    .settings-profile-copy h2 { font-size: 1.3rem; }
+    .settings-profile-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; width: 100%; margin: 2px 0 0; padding: 0; }
+    .settings-profile-actions .pill-btn { width: 100%; }
+    .settings-banner { height: 120px; }
+    .activity-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+}
+@media (max-width: 380px) {
+    .settings-meta { font-size: .8rem; }
+    .settings-card { padding: 16px; }
+    .activity-grid { gap: 3px; }
+}
+
 /* phones */
 @media (max-width: 768px) {
     .av-current { flex-direction: column; align-items: flex-start; }
