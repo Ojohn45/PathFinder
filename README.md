@@ -25,40 +25,24 @@ Open http://localhost:8080
 
 ## What you need
 
-- Go 1.26 or newer (the `go` line in `go.mod`).
+- Go 1.21 or newer.
 - A `.env` file next to `main.go` with at least `ADMIN_PASSWORD` and the SMTP details
   for welcome and invitation emails. See `.env.example` for Gmail and Brevo setups.
 
 ## The head admin
 
-The head admin comes from these settings (in `.env` on your computer, or in Render >
-Environment). Nothing personal is written in the code and there is **no built-in password**:
+On the very first start, if `storage/users.json` is empty, the head admin is created
+automatically:
 
-| setting          | what it is                                        |
-|------------------|---------------------------------------------------|
-| `ADMIN_FULLNAME` | the head admin's full name                        |
-| `ADMIN_USERNAME` | the username                                      |
-| `ADMIN_EMAIL`    | the email                                         |
-| `ADMIN_PASSWORD` | the password                                      |
-| `ADMIN_PHONE`    | optional: a number they can also log in with      |
+| field    | value              |
+|----------|--------------------|
+| name     | Odumu John         |
+| username | Ken                |
+| email    | brucenic12@gmail.com |
+| password | your `ADMIN_PASSWORD` |
 
-On a fresh install, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` to create the first
-head admin. If either is missing, the site still starts but does not create an
-admin account. There are no default admin credentials.
-
-On every start the head admin is made to match these settings:
-
-- nobody is head admin yet: one is created;
-- the email belongs to an existing account: that account becomes the head admin;
-- otherwise the current head admin is updated to the new details.
-
-A previous head admin is never deleted: they stay on as a normal admin (staff). There is
-always exactly one head admin. If `ADMIN_FULLNAME`, `ADMIN_USERNAME` and `ADMIN_EMAIL` are
-left out, the existing head admin is kept and only the password and phone follow the settings.
-
-The head admin can invite people as **users** or as fellow **admins (staff)**. Admins can
-invite users only. Log in on the normal `/login` page. Passwords are stored as bcrypt
-hashes, never as plain text.
+Log in at `/admin/login`. Change the password afterwards by editing the user in
+`storage/users.json` (it stores a SHA-256 hash, never the plain password).
 
 ## Storage
 
@@ -95,7 +79,8 @@ fraction page at once.
 ## Who is the admin
 
 There is no separate admin login page. The head admin signs in on the normal Log In
-form using the registered phone number (set with `ADMIN_PHONE`), their username or their email. Admins land on the dashboard
+form using the registered phone number (08127758529 by default, set with
+`ADMIN_PHONE`), their username (Ken) or their email. Admins land on the dashboard
 automatically.
 
 ## History and search

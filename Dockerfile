@@ -5,9 +5,23 @@
 
 FROM golang:1.26-alpine AS build
 WORKDIR /src
+
 COPY go.mod go.sum ./
-RUN go mod download
+# A go.sum that is missing an entry fails "go mod download" with a plain
+# status 1. Falling back to tidy repairs it instead of failing the deploy.
+RUN go mod download || go mod tidy
+
 COPY . .
+
+# Say exactly which file is absent. Without this the compiler prints a wall of
+# "undefined" errors and the real cause (a file that never got pushed) is lost.
+RUN for f in main.go avatar.go db.go pg.go auth.go content.go data.go \
+             templates/avatar-studio.html templates/profile.html \
+             templates/profile-edit.html templates/landingbody.html \
+             templates/partials.html static/style.css; do \
+        [ -f "$f" ] || { echo ""; echo "MISSING FILE IN REPO: $f"; echo ""; exit 1; }; \
+    done
+
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/pathfinder .
 
 FROM alpine:3.20

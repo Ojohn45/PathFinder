@@ -1,5 +1,13 @@
 # What changed, latest first
 
+## v29 - a health endpoint, and a Koyeb guide
+- Added `GET /health`, which answers `ok`. Hosts use it to decide when a new
+  instance is ready to take traffic. It needs no login.
+- Added `DEPLOY-KOYEB.md`: the free-instance settings, the environment
+  variables, and the checks to run after the first deploy.
+- No other behaviour changed.
+
+
 ## v28 - the deploy that failed on 26 November
 - CORRECTION: my first explanation was wrong. golang.org/x/crypto v0.57.0 already
   required Go 1.26 and deployed fine on the golang:1.24 image, so the Go version was

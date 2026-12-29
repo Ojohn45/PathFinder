@@ -321,6 +321,13 @@ func main() {
 	mux.HandleFunc("GET /login", loginPageHandler)
 	mux.HandleFunc("POST /login", loginHandler)
 	mux.HandleFunc("POST /logout", logoutHandler)
+	// A plain "I am alive" answer. Hosts use it to decide whether a new
+	// instance is ready (Koyeb, Cloudflare Containers and uptime pingers).
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Write([]byte("ok"))
+	})
 	mux.HandleFunc("GET /goodbye", goodbyePageHandler)
 	// There is no separate admin door any more: the head admin signs in on the
 	// normal login page with their registered number. Old links still land there.
