@@ -2964,8 +2964,8 @@ html { overflow-x: hidden; }
     border-radius: 18px;
     border: 1px solid var(--line-2, var(--line));
     box-shadow:
-        0 26px 60px -30px rgba(96, 150, 255, 0.55),
-        0 0 42px -12px rgba(80, 140, 255, 0.28);
+        0 26px 60px -30px rgba(var(--glow), 0.38),
+        0 0 42px -12px rgba(var(--glow), 0.18);
 }
 
 /* the two buttons, centred, under the explanation */
@@ -3486,4 +3486,77 @@ html { overflow-x: hidden; }
     .fr-pulse { animation: none; }
     .user-menu { animation: none; }
     .av-pick, .pill-btn { transition: none; }
+}
+
+/* Refined palette: shared neutral surfaces, with a distinct section accent. */
+:root,
+[data-theme="base"],
+[data-theme="prog"],
+[data-theme="ent"],
+[data-theme="sports"],
+[data-theme="loan"],
+[data-theme="novel"],
+[data-theme="exams"],
+[data-theme="jobs"],
+[data-theme="dev"],
+[data-theme="cloth"],
+[data-theme="learn"],
+[data-theme="life"],
+[data-theme="work"],
+[data-theme="manga"],
+[data-theme="manhwa"],
+[data-theme="comix"] {
+    --bg: #0b1020;
+    --bg-2: #111a2d;
+    --bg-deep: #080d19;
+    --panel: #111a2b;
+    --panel-2: #172238;
+    --panel-deep: #080d19;
+    --line: #26354d;
+    --line-2: #354762;
+    --ink: #edf3ff;
+    --muted: #a2afc5;
+}
+
+[data-theme="base"] { --accent: #7c9cff; --accent-2: #9ab2ff; --accent-3: #c0ceff; --on-accent: #081127; --glow: 124, 156, 255; }
+[data-theme="prog"] { --accent: #42d6a4; --accent-2: #69e3b9; --accent-3: #9af0d0; --on-accent: #071a16; --glow: 66, 214, 164; }
+[data-theme="ent"] { --accent: #b48aff; --accent-2: #c5a4ff; --accent-3: #ddcaff; --on-accent: #170d2b; --glow: 180, 138, 255; }
+[data-theme="sports"] { --accent: #ff986b; --accent-2: #ffb18f; --accent-3: #ffd0ba; --on-accent: #241108; --glow: 255, 152, 107; }
+[data-theme="loan"] { --accent: #4dd4c0; --accent-2: #73e2d1; --accent-3: #a5f0e4; --on-accent: #071b1a; --glow: 77, 212, 192; }
+[data-theme="novel"] { --accent: #c09aff; --accent-2: #d0b2ff; --accent-3: #e5d2ff; --on-accent: #180e28; --glow: 192, 154, 255; }
+[data-theme="exams"] { --accent: #f0c45e; --accent-2: #f5d27f; --accent-3: #fbe7b2; --on-accent: #211906; --glow: 240, 196, 94; }
+[data-theme="jobs"] { --accent: #76b9e8; --accent-2: #95c9ef; --accent-3: #bfdef6; --on-accent: #0b1723; --glow: 118, 185, 232; }
+[data-theme="dev"] { --accent: #ffa36b; --accent-2: #ffb98f; --accent-3: #ffd4ba; --on-accent: #211209; --glow: 255, 163, 107; }
+[data-theme="cloth"] { --accent: #f18bb8; --accent-2: #f5a6c8; --accent-3: #f9c8dc; --on-accent: #230d19; --glow: 241, 139, 184; }
+[data-theme="learn"] { --accent: #55d4e5; --accent-2: #7de0ed; --accent-3: #b1eff5; --on-accent: #071a20; --glow: 85, 212, 229; }
+[data-theme="life"] { --accent: #eab653; --accent-2: #f1c978; --accent-3: #f8dfaa; --on-accent: #211706; --glow: 234, 182, 83; }
+[data-theme="work"] { --accent: #f17b9d; --accent-2: #f59ab3; --accent-3: #fac2d0; --on-accent: #220d15; --glow: 241, 123, 157; }
+[data-theme="manga"] { --accent: #f08bb9; --accent-2: #f4a7ca; --accent-3: #f9cbe0; --on-accent: #210d18; --glow: 240, 139, 185; }
+[data-theme="manhwa"] { --accent: #9c9bff; --accent-2: #b4b3ff; --accent-3: #d2d1ff; --on-accent: #11112a; --glow: 156, 155, 255; }
+[data-theme="comix"] { --accent: #f2b84b; --accent-2: #f6cb76; --accent-3: #fbe2aa; --on-accent: #211706; --glow: 242, 184, 75; }
+
+html { color-scheme: dark; }
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body::before {
+    background-image:
+        linear-gradient(rgba(var(--glow), 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--glow), 0.035) 1px, transparent 1px);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

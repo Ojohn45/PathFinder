@@ -129,8 +129,8 @@
   username, an email address or a phone number. The number can be typed as
   08127758529, 0812 775 8529 or +2348127758529. Signing in with it lands on the admin
   dashboard.
-- The head admin is created at start-up as Odumu John / Ken with the password
-  49321111@John unless `ADMIN_PASSWORD` says otherwise.
+- The head admin is created at start-up as Odumu John / Ken when `ADMIN_PASSWORD`
+  is set; there is no built-in default password.
 - The download no longer ships `storage/*.json`. Earlier builds carried test accounts,
   which meant a fresh install inherited an old head admin password. `storage/` now
   arrives empty and is created on first run.

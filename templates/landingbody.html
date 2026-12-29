@@ -9,7 +9,7 @@
         <!-- 2. What is PathFinder? -->
         <section class="lp-block reveal">
             <h2>What is PathFinder?</h2>
-            <p>Pick a section: Programming, Entertainment, Learning, Lifestyle, Create and Work, or Read Comix. PathFinder shows you the 15 best places inside it, hand-picked, so you never waste time searching.</p>
+            <p>Explore {{len .Sections}} curated sections, from programming and learning to sports, careers, reading and more. Each topic brings together useful places so you can spend less time searching.</p>
             <figure class="lp-figure">
                 <img src="/static/img/sections.jpg" width="1000" height="600"
                      alt="The PathFinder sections screen, showing Programming, Entertainment, Learning, Lifestyle, Create and Work and Read Comix">
@@ -59,16 +59,16 @@
 
                 <div class="lp-step">
                     <h3>Step 1: Pick a section.</h3>
-                    <p>Six sections, each with its own colour.</p>
+                    <p>{{len .Sections}} sections, each with its own accent color.</p>
                     <figure class="lp-figure">
                         <img src="/static/img/sections.jpg" width="1000" height="600" loading="lazy" decoding="async"
-                             alt="The sections screen with six coloured sections to choose from">
+                             alt="The sections screen with color-coded sections to choose from">
                     </figure>
                 </div>
 
                 <div class="lp-step">
-                    <h3>Step 2: See the 15 best places.</h3>
-                    <p>Hand-picked for that section. No guessing.</p>
+                    <h3>Step 2: Explore the topic.</h3>
+                    <p>Open a curated set of places picked for what you want to do.</p>
                     <figure class="lp-figure">
                         <img src="/static/img/places.jpg" width="1000" height="600" loading="lazy" decoding="async"
                              alt="A stack of hand-picked place cards, one of them being opened">

@@ -1,9 +1,9 @@
 # PathFinder
 
 Find your way to the right resource. A Go web app that sends people to hand-picked places worth their time: programming,
-entertainment, learning, lifestyle, creating and working, plus reading manga, manhwa
-and comix. Eight sections, each with its own colour, and 71 programming languages
-with fifteen places each.
+entertainment, learning, lifestyle, creating and working, sports, careers, reading,
+and more. The app currently has fifteen sections, each with its own accent color,
+plus programming language guides and curated resources for each topic.
 No database, no framework. Plain `net/http` and JSON files.
 
 ## The name and the logo
@@ -25,14 +25,15 @@ Open http://localhost:8080
 
 ## What you need
 
-- Go 1.21 or newer.
-- A `.env` file next to `main.go` with at least `ADMIN_PASSWORD` and the SMTP details
-  for welcome and invitation emails. See `.env.example` for Gmail and Brevo setups.
+- Go 1.26 or newer.
+- Set `ADMIN_PASSWORD` in `.env` before the first start so the app can create the
+  head admin. SMTP settings are optional and can be added later in Admin > Email
+  Settings. See `.env.example` for the available settings.
 
 ## The head admin
 
-On the very first start, if `storage/users.json` is empty, the head admin is created
-automatically:
+On the very first start, if `storage/users.json` is empty and `ADMIN_PASSWORD` is
+set, the head admin is created automatically:
 
 | field    | value              |
 |----------|--------------------|
@@ -41,8 +42,8 @@ automatically:
 | email    | brucenic12@gmail.com |
 | password | your `ADMIN_PASSWORD` |
 
-Log in at `/admin/login`. Change the password afterwards by editing the user in
-`storage/users.json` (it stores a SHA-256 hash, never the plain password).
+Log in at `/admin/login`. Keep `ADMIN_PASSWORD` private. The app stores a bcrypt
+password hash, not the plain password.
 
 ## Storage
 
@@ -135,7 +136,7 @@ DEPLOY.md      the step by step for going live
 
 ## Design rules baked in
 
-- Every page is filled edge to edge with its own colour.
+- Every section has a distinct accent color on a consistent dark interface.
 - A Back button sits top left on every page except the home page and the admin
   dashboard, which are home bases.
 - Language boxes are large with bold centred names; site boxes are half that size.

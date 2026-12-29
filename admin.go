@@ -17,8 +17,7 @@ import (
 // The head admin is created automatically when the server starts, so you can
 // log in and use the admin page immediately.
 //
-// The password has a built-in default below. Override it (recommended before
-// this goes online) with an environment variable:
+// Set the password with an environment variable before the first start:
 //
 //   ADMIN_PASSWORD='a-new-password'  go run .
 //
@@ -28,10 +27,6 @@ import (
 // If there is NO head admin yet, one is created. If an account with the admin
 // email already exists, it is upgraded to head admin. After that, ADMIN_PASSWORD
 // in .env is always the head admin's password.
-
-// defaultHeadAdminPassword is used only when there is no head admin yet and
-// ADMIN_PASSWORD is not set. Change it here, or set ADMIN_PASSWORD.
-const defaultHeadAdminPassword = "49321111@John"
 
 // defaultHeadAdminPhone is the number the head admin logs in with. It is set on
 // the account at start-up, so nobody has to hunt for a phone field.
@@ -65,7 +60,11 @@ func seedHeadAdmin() {
 		giveHeadAdminPhoto()
 	}
 
-	password := getenv("ADMIN_PASSWORD", defaultHeadAdminPassword)
+	password := os.Getenv("ADMIN_PASSWORD")
+	if password == "" {
+		log.Println("ADMIN_PASSWORD is not set; no head admin was created. Set it and restart to finish setup.")
+		return
+	}
 
 	email := strings.ToLower(getenv("ADMIN_EMAIL", "brucenic12@gmail.com"))
 	fullName := getenv("ADMIN_FULLNAME", "Odumu John")
